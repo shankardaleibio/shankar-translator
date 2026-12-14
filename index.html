@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d1b">
+  <meta name="description" content="Shankar Translator — simple translation for Odia, English, Hindi and more.">
+  <title>Shankar Translator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    :root{color-scheme:dark;--bg:#090d1b;--panel:rgba(21,29,54,.78);--line:rgba(255,255,255,.11);--muted:#9aa8c7;--text:#f4f7ff;--cyan:#5ee7f5;--violet:#a78bfa}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#17264c 0,transparent 42%),radial-gradient(ellipse at 95% 35%,#241b51 0,transparent 38%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Noto Sans Oriya",sans-serif;color:var(--text)}
+    button,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:980px;margin:auto;padding:22px 16px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#36d7e8,#8b5cf6);display:grid;place-items:center;color:#07101d;font-size:23px;font-weight:900;box-shadow:0 8px 30px #40d9ed35}.brand h1{font-size:18px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);padding:8px 12px;border-radius:99px;color:#b9f8ff;font-size:12px;background:#ffffff08}
+    .hero{text-align:center;margin:20px auto 26px}.eyebrow{color:var(--cyan);letter-spacing:2px;text-transform:uppercase;font-size:11px;font-weight:800}.hero h2{font-size:clamp(29px,6vw,48px);line-height:1.08;margin:12px 0;background:linear-gradient(90deg,#fff,#8beeff,#c4a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);margin:0;font-size:14px}
+    .translator{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:17px;box-shadow:0 25px 80px #0006;backdrop-filter:blur(18px)}
+    .languages{display:grid;grid-template-columns:1fr 48px 1fr;gap:10px;align-items:center;margin-bottom:14px}.langbox{min-width:0}.langbox label{display:block;color:var(--muted);font-size:11px;margin:0 0 7px 3px}.langbox select{width:100%;background:#0d1429;color:white;border:1px solid var(--line);padding:13px 10px;border-radius:13px;outline:none}.swap{align-self:end;height:44px;border:1px solid var(--line);border-radius:14px;background:#ffffff0b;color:var(--cyan);font-size:20px}
+    .panes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pane{background:#0b1225;border:1px solid var(--line);border-radius:17px;overflow:hidden;min-width:0}.pane-head{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}textarea{width:100%;height:180px;resize:vertical;background:transparent;color:var(--text);border:0;outline:0;padding:15px;font-size:16px;line-height:1.55}textarea::placeholder{color:#6f7b98}.output{min-height:180px;padding:15px;font-size:16px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.pane-foot{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.mini{border:0;background:transparent;color:#a9dff1;padding:5px 7px;border-radius:8px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid var(--line);background:#ffffff0b;color:#eaf5ff;padding:12px 15px;border-radius:13px;font-weight:650}.btn.primary{flex:1;background:linear-gradient(100deg,#25c9dc,#7c62ed);color:#07101b;border:0;box-shadow:0 8px 25px #39cfe52b}.btn:disabled{opacity:.55;cursor:not-allowed}.status{min-height:22px;color:#a9dff1;font-size:12px;padding:9px 3px 0}.extras{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.card{background:#ffffff08;border:1px solid var(--line);border-radius:18px;padding:15px}.card h3{font-size:14px;margin:0 0 8px}.card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}.history{margin-top:22px}.history-head{display:flex;justify-content:space-between;align-items:center}.history h3{font-size:15px}.history-list{display:grid;gap:9px}.history-item{background:#ffffff08;border:1px solid var(--line);border-radius:13px;padding:11px 12px}.history-item small{color:var(--muted)}.history-item p{font-size:13px;margin:7px 0;overflow-wrap:anywhere}.history-item button{margin-right:5px}.empty{color:var(--muted);font-size:13px;padding:12px 0}.footer{text-align:center;color:#73809e;font-size:11px;margin:28px 0 0}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#e7fbff;color:#07101b;padding:11px 16px;border-radius:99px;font-size:13px;box-shadow:0 8px 30px #0007;display:none;z-index:10}
+    @media(max-width:650px){.wrap{padding:16px 12px 36px}.hero{margin:16px auto 20px}.translator{padding:12px;border-radius:20px}.panes{grid-template-columns:1fr}.pane textarea,.output{height:145px;min-height:145px}.extras{grid-template-columns:1fr}.languages{grid-template-columns:1fr 42px 1fr;gap:6px}.langbox select{padding:12px 7px;font-size:13px}.top{margin-bottom:18px}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">文</div><div><h1>Shankar Translator</h1><p>Words connect the world</p></div></div>
+    <div class="pill" id="netState">● Checking</div>
+  </header>
+  <section class="hero">
+    <div class="eyebrow">Your language companion</div>
+    <h2>Say it in any language.</h2>
+    <p>Simple translation with a special focus on Odia.</p>
+  </section>
+  <main class="translator">
+    <div class="languages">
+      <div class="langbox"><label for="sourceLang">FROM</label><select id="sourceLang">
+        <option value="auto">Detect language</option><option value="or">Odia • ଓଡ଼ିଆ</option><option value="en" selected>English</option><option value="hi">Hindi • हिन्दी</option><option value="bn">Bengali • বাংলা</option><option value="ta">Tamil • தமிழ்</option><option value="te">Telugu • తెలుగు</option><option value="mr">Marathi • मराठी</option><option value="gu">Gujarati • ગુજરાતી</option><option value="pa">Punjabi • ਪੰਜਾਬੀ</option><option value="ur">Urdu • اردو</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ar">Arabic</option><option value="ru">Russian</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="zh-CN">Chinese (Simplified)</option>
+      </select></div>
+      <button class="swap" id="swapBtn" aria-label="Swap languages" title="Swap languages">⇄</button>
+      <div class="langbox"><label for="targetLang">TO</label><select id="targetLang">
+        <option value="or" selected>Odia • ଓଡ଼ିଆ</option><option value="en">English</option><option value="hi">Hindi • हिन्दी</option><option value="bn">Bengali • বাংলা</option><option value="ta">Tamil • தமிழ்</option><option value="te">Telugu • తెలుగు</option><option value="mr">Marathi • मराठी</option><option value="gu">Gujarati • ગુજરાતી</option><option value="pa">Punjabi • ਪੰਜਾਬੀ</option><option value="ur">Urdu • اردو</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ar">Arabic</option><option value="ru">Russian</option><option value="pt">Portuguese</option><option value="it">Italian</option><option value="zh-CN">Chinese (Simplified)</option>
+      </select></div>
+    </div>
+    <div class="panes">
+      <section class="pane"><div class="pane-head"><span>Enter text</span><span id="count">0 / 5000</span></div><textarea id="inputText" maxlength="5000" placeholder="Type or paste your text here..."></textarea><div class="pane-foot"><span>Input</span><span><button class="mini" id="micBtn">🎙 Voice</button><button class="mini" id="clearBtn">✕ Clear</button></span></div></section>
+      <section class="pane"><div class="pane-head"><span>Translation</span><span id="resultLang">Odia</span></div><div class="output" id="outputText" aria-live="polite">Your translation will appear here.</div><div class="pane-foot"><span id="resultCount">Ready</span><span><button class="mini" id="speakBtn">🔊 Listen</button><button class="mini" id="copyBtn">▢ Copy</button></span></div></section>
+    </div>
+    <div class="actions"><button class="btn primary" id="translateBtn">✦ Translate now</button><button class="btn" id="shareBtn">↗ Share</button></div>
+    <div class="status" id="status" role="status"></div>
+  </main>
+  <section class="extras">
+    <div class="card"><h3>🎧 Listen & speak</h3><p>Use your device's speech recognition and text-to-speech when your browser and language voice support them.</p></div>
+    <div class="card"><h3>♡ Your history</h3><p>Recent translations and favourites are saved on this device. They remain available offline.</p></div>
+  </section>
+  <section class="history"><div class="history-head"><h3>Recent translations</h3><button class="mini" id="clearHistory">Clear history</button></div><div class="history-list" id="historyList"><div class="empty">Your translations will appear here.</div></div></section>
+  <footer class="footer">Made with care by Shankar Dalei · Translation needs an internet connection.</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const input=$('inputText'), output=$('outputText'), source=$('sourceLang'), target=$('targetLang');
+  let lastTranslation='', history=JSON.parse(localStorage.getItem('shankarTranslatorHistory')||'[]');
+  const names={auto:'Detected language',or:'Odia',en:'English',hi:'Hindi',bn:'Bengali',ta:'Tamil',te:'Telugu',mr:'Marathi',gu:'Gujarati',pa:'Punjabi',ur:'Urdu',es:'Spanish',fr:'French',de:'German',ja:'Japanese',ko:'Korean',ar:'Arabic',ru:'Russian',pt:'Portuguese',it:'Italian','zh-CN':'Chinese'};
+  function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+  function setStatus(msg){$('status').textContent=msg}
+  function saveHistory(item){history.unshift(item);history=history.slice(0,30);localStorage.setItem('shankarTranslatorHistory',JSON.stringify(history));renderHistory()}
+  function renderHistory(){
+    const box=$('historyList');box.innerHTML='';
+    if(!history.length){box.innerHTML='<div class="empty">Your translations will appear here.</div>';return}
+    history.forEach((item,i)=>{const el=document.createElement('div');el.className='history-item';
+      const small=document.createElement('small');small.textContent=(names[item.from]||item.from)+' → '+(names[item.to]||item.to);
+      const p=document.createElement('p');p.textContent=item.result;
+      const orig=document.createElement('p');orig.style.color='#9aa8c7';orig.textContent=item.text;
+      const load=document.createElement('button');load.className='mini';load.textContent='↺ Reuse';load.onclick=()=>{input.value=item.text;source.value=item.from;target.value=item.to;output.textContent=item.result;lastTranslation=item.result;updateCount()};
+      const fav=document.createElement('button');fav.className='mini';fav.textContent=item.fav?'★ Saved':'☆ Save';fav.onclick=()=>{history[i].fav=!history[i].fav;localStorage.setItem('shankarTranslatorHistory',JSON.stringify(history));renderHistory()};
+      el.append(small,orig,p,load,fav);box.append(el);
+    })
+  }
+  function updateCount(){$('count').textContent=input.value.length+' / 5000'}
+  input.addEventListener('input',updateCount);
+  $('swapBtn').onclick=()=>{if(source.value==='auto'){toast('Choose a source language first');return}const s=source.value;source.value=target.value;target.value=s;const old=input.value;input.value=lastTranslation;output.textContent=old||'Your translation will appear here.';lastTranslation='';updateCount()};
+  $('clearBtn').onclick=()=>{input.value='';output.textContent='Your translation will appear here.';lastTranslation='';setStatus('');updateCount()};
+  $('translateBtn').onclick=async()=>{
+    const q=input.value.trim();if(!q){setStatus('Please enter some text first.');input.focus();return}
+    if(source.value===target.value){setStatus('Choose two different languages.');return}
+    const btn=$('translateBtn');btn.disabled=true;btn.textContent='Translating…';setStatus('Connecting to translation service…');
+    try{
+      const url='https://translate.googleapis.com/translate_a/single?client=gtx&sl='+encodeURIComponent(source.value)+'&tl='+encodeURIComponent(target.value)+'&dt=t&q='+encodeURIComponent(q);
+      const response=await fetch(url,{method:'GET'});
+      if(!response.ok)throw new Error('Translation service returned '+response.status);
+      const data=await response.json();
+      const translated=(data[0]||[]).map(part=>part[0]||'').join('');
+      if(!translated)throw new Error('No translation returned. Try again.');
+      lastTranslation=translated;output.textContent=translated;$('resultLang').textContent=names[target.value]||target.value;$('resultCount').textContent=translated.length+' characters';
+      saveHistory({text:q,result:translated,from:source.value,to:target.value,fav:false,date:Date.now()});setStatus('Translation complete.'); 
+    }catch(err){setStatus('Could not translate right now. Check your internet connection and try again. ('+err.message+')')}
+    finally{btn.disabled=false;btn.textContent='✦ Translate now'}
+  };
+  $('copyBtn').onclick=async()=>{if(!lastTranslation){toast('Nothing to copy yet');return}try{await navigator.clipboard.writeText(lastTranslation);toast('Translation copied')}catch(e){toast('Copy is not available in this browser')}};
+  $('shareBtn').onclick=async()=>{if(!lastTranslation){toast('Translate something first');return}const data={title:'Shankar Translator',text:input.value+'\n\n'+lastTranslation};if(navigator.share){try{await navigator.share(data)}catch(e){}}else{try{await navigator.clipboard.writeText(data.text);toast('Text copied for sharing')}catch(e){toast('Sharing is not supported')}}};
+  $('speakBtn').onclick=()=>{if(!lastTranslation){toast('Translate something first');return}if(!('speechSynthesis'in window)){toast('Speech is not supported');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(lastTranslation);u.lang=target.value==='or'?'or-IN':target.value; speechSynthesis.speak(u)};
+  $('micBtn').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice input is not supported in this browser');return}const rec=new SR();rec.lang=source.value==='auto'?'en-IN':source.value==='or'?'or-IN':source.value+'-IN';rec.interimResults=false;rec.onstart=()=>setStatus('Listening… speak now');rec.onerror=()=>setStatus('Voice input failed. Check microphone permission.');rec.onresult=e=>{input.value=e.results[0][0].transcript;updateCount();setStatus('Voice captured. Tap Translate now.')};rec.start()};
+  $('clearHistory').onclick=()=>{if(confirm('Clear all translation history on this device?')){history=[];localStorage.removeItem('shankarTranslatorHistory');renderHistory();toast('History cleared')}};
+  function network(){const online=navigator.onLine;$('netState').textContent=online?'● Online':'● Offline';$('netState').style.color=online?'#83f2c5':'#ffc28c'}
+  window.addEventListener('online',network);window.addEventListener('offline',network);network();renderHistory();updateCount();
+  if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script>
+</body>
+</html>
