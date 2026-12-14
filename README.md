@@ -33,3 +33,7 @@ After publishing the PWA, use PWABuilder (https://www.pwabuilder.com/) with the 
 
 ## Local preview
 Serve the folder over localhost (not by opening `index.html` as a file), for example with VS Code Live Server or `python -m http.server 8000`.
+
+
+## Fix for repositories with root-level icons
+This version intentionally keeps `icon-192.png`, `icon-512.png`, and `icon.svg` in the repository root. The manifest, HTML and service worker paths have been aligned to that layout.
